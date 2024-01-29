@@ -11,7 +11,7 @@ The remote control is wired using a SATA cable and, for now*, you can't fix it t
 
 It's a combination of *things*.
 
-### Conductors
+### Conductors and connectors
 
 The remote control requires a few signals for proper operation: I2C data and clock, interrupt for keypad triggers, ground and 5V supply. That's 5 dedicated wires.\
 There's a few options for carrying these many signals:
@@ -20,7 +20,15 @@ There's a few options for carrying these many signals:
   - **8P8C (RJ45)**: plugs are very cheap, cables can be easily crimped at home, but it's been used for multiple functions (normally Ethernet, RS-232 ports on some networking equipment, even USB on some UPS machines!). Pre-made cables can be deceiving: having 8 pins doesn't necessarily mean having 8 conductors (only 2 pairs connected, instead of 4)! And not happy as-is, there's the question of crossover cables, carrying inverted signals to the other side of the cable.
   - **DE-9 (serial)**: also readily available and cables can be easily made at home, but it can be confused for a proper serial port, and we don't want + and -12V in our poor Pico...
 
-SATA seemed like the best option, as it should raise even the most basic suspect that *maybe* it's not meant for storage, cables are very cheap and readily available, and being made for high-speed differential signals, it should be able to maintain good signal integrity over an acceptable distance.
+SATA is as readily available as other solutions, with very cheap (but stiff) cables, or more flexible (but expensive) ones. Additionally, seeing a SATA port all alone at the back of a machine should raise a question that *maybe* it's not really SATA...
+
+### Channel integrity
+
+I2C is a somewhat weak protocol, which needs dedicated extender chips if you intend to use it over long distances.
+
+There's not much control over USB cable lengths, and custom made cables can be *WAY* too long for their own good. This would cause the remote to not work at all.
+
+SATA seemed like the best option, since it's made for high-speed differential signals and it should be able to maintain good signal integrity over an acceptable distance.
 
 ## I'm not that good with surface-mount soldering, why didn't you use good ol' through-hole parts?
 
